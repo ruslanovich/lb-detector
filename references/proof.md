@@ -14,7 +14,7 @@ Apply the shared planning, source-quality, evidence, and reporting rules in [SKI
 
 5. **Check candidate counterexamples.** Use the shared verification rules to select a sufficient check of the project implementation. Preserve the conditions on which the argument depends. Record the relevant evidence, any execution attempted, and its actual result. Use failed attempts to refine the investigation without automatically dismissing the candidate. Keep unresolved requirements, reachability, and dependency behavior visible in the conclusion.
 
-6. **Conclude explicitly for every selected property.** State one outcome: supported under the listed assumptions; a counterexample established to the reported evidence level; or an incomplete argument. Keep the conclusion incomplete while a necessary claim remains unresolved. Explain which evidence supports the outcome and its limits. List unexamined properties and unfinished work separately. Produce a concise, checkable document. Apply the shared finding statuses to any resulting defect report.
+6. **Conclude explicitly for every selected property.** State one outcome: supported under the listed assumptions; a counterexample established to the reported evidence level; or an incomplete argument. An established counterexample determines the outcome even if other claims in the correctness argument remain unresolved. Without one, keep the conclusion incomplete while a necessary claim remains unresolved. Explain which evidence supports the outcome and its limits. List unexamined properties and unfinished work separately. Produce a concise, checkable document. Apply the shared finding statuses to any resulting defect report.
 
 ## Follow-up after an authorized review handoff
 
