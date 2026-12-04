@@ -4,7 +4,7 @@ Apply the shared definitions, source handling, evidence standards, and reporting
 
 ## Direct the investigation
 
-Start from the requested scope and primary project materials. Identify the responsibilities, observable behavior, and interactions relevant to the user's goal. Use a brief reconnaissance to choose a finite investigation plan under the shared planning rules. Connect each selected question to that original scope. Follow dependencies needed to resolve a selected question, and record deferred directions explicitly.
+Choose investigation questions from the requested scope and initial project context, applying the shared planning rules. Cover significant responsibilities, observable behavior, and interactions relevant to the user's goal.
 
 ## Form and challenge hypotheses
 
@@ -24,4 +24,4 @@ Stop expanding validation once the relevant uncertainty is resolved. Retain mate
 
 ## Close the pass
 
-Save a concise result using the shared report contract. Include supported findings, material unresolved candidates, evidence and reproducer references, the plan's completion state, actual coverage, and remaining questions. Preserve the review's own conclusions and materials for any later handoff. Describe limits against the original scope even when the selected plan is complete.
+Save a concise pass result using the shared report contract, including the plan's completion state. Preserve the review's own conclusions and materials for any later handoff.

@@ -47,9 +47,11 @@ Stop after processing the current plan, reaching a stated limit, or encountering
 
 Act as coordinator using the environment's available agent/session capabilities. These are instructions for using those capabilities; no particular vendor API or background service is required.
 
+Before starting review in `both`, plan for both independent passes and follow-up within the available user/runtime limits. Keep review from consuming the resources needed for a useful proof pass; do not invent token quotas or measurements.
+
 1. **Prepare shared inputs before review.** Record the target state, original task and scope, supplied properties, initial project context, source pointers, constraints, and available execution commands. Keep review-derived hypotheses out of this packet.
 2. **Execute review.** Run the review procedure and retain its result, evidence, and generated artifacts outside the target's ordinary source set.
-3. **Start an independent proof context.** Give it the shared inputs, this skill's common rules, and the proof reference. Explicitly assign `mode=proof`, phase `independent`. Do not forward the coordinator's conversation or review results. Keep review notes, added tests, PoCs, and logs out of its task inputs and ordinary search scope. Use the same source state and comparable conditions relevant to the checks.
+3. **Start an independent proof context.** Give it the shared inputs, this skill's common rules, and the proof reference. Explicitly assign `mode=proof`, phase `independent`. Do not forward the coordinator's conversation or review results. Keep review-derived notes, tests, PoCs, logs, and agent/session result summaries out of its task inputs and ordinary search scope. Use the same source state and comparable conditions relevant to the checks.
 4. **Close the independent proof pass.** Require its actual investigation result: scope-to-property plan, arguments, conclusions, findings, and remaining work. A plan alone is insufficient. Save this pre-handoff result without overwriting it later. A limited pass remains limited; an unperformed pass cannot be replaced by analyzing review.
 5. **Hand off review for targeted follow-up.** Continue the proof session, or restore its saved result in a fresh session. Assign phase `follow-up` and provide review's checkable findings and evidence. Follow the proof reference's follow-up procedure. Reuse sufficient evidence and investigate concrete new questions.
 6. **Merge the results.** Resolve duplicates, provenance, and material conflicts under the evidence rules below. Include supported findings from either method. Merge does not require another full audit.
@@ -57,8 +59,6 @@ Act as coordinator using the environment's available agent/session capabilities.
 Practical separation requires a clean proof history and exclusion of review-derived artifacts from its inputs and working material set. Shared filesystem access alone is not a blocker; use separate run workspaces or target copies as appropriate. Stronger access controls are optional. Do not require a complete snapshot of every external service; document material differences in the relevant checks.
 
 If proof actually sees review results early, record the exposure. Restore independence only from pre-exposure proof notes or original inputs in a clean context. Do not import proof notes already influenced by review. If recovery is impossible, preserve useful results while explicitly marking the loss of independence.
-
-Reserve a useful opportunity for the independent proof pass before spending resources on follow-up. Use available user/runtime limits, without invented token quotas or measurements.
 
 ## 5. Evaluate evidence
 
@@ -79,9 +79,9 @@ Assess all material evidence when merging. Agreement between methods is not evid
 
 ## 6. Return a usable result
 
-Produce one report containing the requested/executed modes, source state, scope, findings, and limitations. For each material finding include:
+Produce one final report containing the requested/executed modes, source state, scope, supported findings, material unresolved candidates, and limitations. For each reported finding or candidate include:
 
-- The violated property, its basis, and applicability conditions.
+- The property, its basis, applicability conditions, and material unresolved questions.
 - Location and causal mechanism, plus expected and established behavior.
 - Evidence, finding status, execution outcome, and a PoC location when available.
 - Origin: review, independent proof, or follow-up; record later verification separately.
@@ -90,16 +90,18 @@ Deduplicate by causal mechanism and violated property. Preserve independently di
 
 For proof, include its argument document as a section or attachment, with an explicit conclusion per selected property. List unexamined properties/areas and material open questions. State no findings only for the work performed. Avoid unsupported coverage percentages and claims that the whole system is correct.
 
+Summarize conclusions in the final report and reference existing arguments and checks instead of copying them into each section or the merged report.
+
 Keep source context, pass results, necessary checks, and a brief continuation note. No separate file per claim or full activity log is required.
 
 ## 7. Handle limits and continuation
 
 - With missing documentation, continue from available evidence and mark affected assumptions.
 - With blocked execution, continue useful analysis and distinguish it from unexecuted checks.
-- With partial or failed review, preserve its results and continue independent proof when possible.
-- With interrupted independent proof, resume from its own materials before handoff. If recovery fails, report partial execution; later review analysis counts only as follow-up.
+- In `both`, preserve partial or failed review results and continue independent proof when possible.
+- With interrupted independent proof, resume from its own materials before handoff. If recovery fails, preserve partial results and report partial execution; do not substitute review-based analysis for the independent pass.
 - With failed follow-up, retain both independent results and the unresolved questions.
-- Without a fresh proof context, perform review and report `both` as partial. Use a shared-context variant only if the user explicitly chooses it. Do not mislabel it as independent proof.
+- In `both`, without a fresh proof context, preserve any existing review result or run review if it has not run, and report partial execution. Use a shared-context variant only if the user explicitly chooses it. Do not mislabel it as independent proof.
 - With changed source state, separate the new version and recheck affected conclusions before combining results.
 
 For continuation retain the source state, relevant sources, phase, results, remaining work, constraints, and whether handoff or premature exposure occurred. Restore only the materials permitted for that phase. Temporary resource exhaustion is not proof that fresh contexts are unsupported; retry when capacity becomes available within the task's limits.

@@ -1,10 +1,10 @@
 # Informal correctness proofs
 
-Apply the shared planning, source-quality, evidence, and reporting rules in `SKILL.md`.
+Apply the shared planning, source-quality, evidence, and reporting rules in [SKILL.md](../SKILL.md).
 
 ## Independent proof pass
 
-1. **Connect the plan to the assigned scope.** Map the original scope to the main responsibilities and scenarios of its components. For each material part, identify selected properties or explain why it remains outside the current investigation. Keep this outline in the proof document. Choose a finite plan for the pass; distinguish the scope of the task from the depth actually investigated.
+1. **Connect the plan to the assigned scope.** Map the original scope to the main responsibilities and scenarios of its components. For each material part, identify selected properties or explain why it remains outside the current investigation. Keep this outline in the proof document.
 
 2. **State and ground each property.** Record its precise claim, conditions of applicability, and source or reasoning supporting the expected behavior. Preserve user-supplied conditions. Establish separately why the property is required and whether the implementation satisfies it. Keep uncertainty about the requirement explicit; a counterexample to an unsupported expectation may invalidate that expectation. Include only definitions needed to understand the argument.
 
